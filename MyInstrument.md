@@ -1,8 +1,8 @@
-#MyInstrument
+# MyInstrument
 
 MyInstrument is the superclass for all the instruments. Its main features are generalized methods of reading, writing and connecting to instruments, as well as the deletion method for the objects, which ensures deletion and closing of the instrument object. In addition, the addCommand, createCommandParser and writeProperty functions are meant to ease implementation of commands in the subclasses.
 
-##addCommand(this, tag, command, varargin)
+## addCommand(this, tag, command, varargin)
 
 Usage:
     
@@ -14,11 +14,11 @@ default: A default value for the property set by the command. This can be used t
 attributes: Sets the required attributes for the input to be written to the device.
 write_flag: This is a flag that says if true, there exists a class property associated with this command.
 
-##createCommandParser(this)
+## createCommandParser(this)
 
 This function uses the CommandList to generate an inputParser.
 
-##writeProperty(this, varargin)
+## writeProperty(this, varargin)
 
 Usage:
     
