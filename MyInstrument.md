@@ -4,7 +4,7 @@ MyInstrument is the superclass for all the instruments. Its main features are ge
 
 ## MyInstrument(name, interface, address, varargin)
 
-Class constructor. Sets the name, interface and communication address of the device. Optional inputs is the GUI string, which gives the name of the .fig file used to create the GUI.
+Class constructor. Sets the name, interface and communication address of the device. Optional inputs is the GUI string, which gives the name of the .fig file used to create the GUI. The constructor sets the class property 'enable_gui' to true if a GUI string is given and false if a GUI string is not given. This flag can be used to implement optional commands for updating the GUI in the subclasses.
 
 ## addCommand(this, tag, command, varargin)
 
