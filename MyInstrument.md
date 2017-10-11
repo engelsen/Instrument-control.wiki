@@ -2,6 +2,10 @@
 
 MyInstrument is the superclass for all the instruments. Its main features are generalized methods of reading, writing and connecting to instruments, as well as the deletion method for the objects, which ensures deletion and closing of the instrument object. In addition, the addCommand, createCommandParser and writeProperty functions are meant to ease implementation of commands in the subclasses.
 
+## MyInstrument(name, interface, address, varargin)
+
+Class constructor. Sets the name, interface and communication address of the device. Optional inputs is the GUI string, which gives the name of the .fig file used to create the GUI.
+
 ## addCommand(this, tag, command, varargin)
 
 Usage:
@@ -25,3 +29,31 @@ Usage:
     writeProperty(this,'average_no',this.average_no);
 
 This method writes the 'input' to the property associated with the tag. Multiple tags and inputs can be given.
+
+## openDevice(this)
+
+Opens communication with the device.
+
+## closeDevice(this)
+
+Closes communication with the device.
+
+## write(this, command)
+
+Writes the string given in the command to the device.
+
+## result=read(this, command)
+
+Reads the string given in the command from the device and returns the outcome as result.
+
+## bool=isopen(this)
+
+Checks if the device object is open and returns true if it is and false if it is not.
+
+## delete(this)
+
+Class deconstructor. Closes and deletes the instrument object.
+
+## createParser(this)
+
+Creates the input parser for the class constructor.
