@@ -24,8 +24,16 @@ The function creates an `inputParser` object for the class. This is used through
 
 ## parseInputs(this, default_flag)
 
+Loads the parsed quantities into the class variables. 
+
 ## loadTrace(this, file_path)
+
+Loads a trace from the path specified by `file_path`. The load function loads tab delimited traces and attempts to grab the units and labels from the file, given that it is saved in the correct format.
 
 ## save(this, varargin)
 
+Saves the trace in the file as a tab delimited file with headers generated from the `name_x/y` and `unit_x/y` strings.
+
 ## plotTrace(this, plot_axes, varargin)
+
+Plots the trace on the axes given in the plot_axes handles.
