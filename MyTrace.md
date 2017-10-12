@@ -11,7 +11,7 @@ The function creates an `inputParser` object for the class. This is used through
 `name`: The name of the class. This is used to make the save file. Default `'placeholder'`.    
 `x`: The data points for the x-axis of the trace. Default `[]`.    
 `y`: The data points for the y-axis of the trace. Default `[]`.  
-`Color`: Field that contains the color of any plot made from the trace. Default blue.
+`Color`: Field that contains the color of any plot made from the trace. Default blue.  
 `Marker`: Marker type for plots. Default none.  
 `LineStyle`: Linestyle for plots. Default line.  
 `MarkerSize`: MarkerSize for plots. Default 6.  
