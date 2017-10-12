@@ -14,9 +14,9 @@ Usage:
 
 The `addCommand` is the most basic method for the `commandParser`. Essentially, it adds a command to the `CommandList`, with an associated tag that can then be used to refer to the command later. The tag can also be the name of the property the parser modifies. Under `varargin` some optional properties can be set:
 
-`default`: A default value for the property set by the command. This can be used to initialize the instrument.
-`attributes`: Sets the required attributes for the input to be written to the device.
-`write_flag`: This is a flag that says if true, there exists a class property associated with this command.
+`default`: A default value for the property set by the command. This can be used to initialize the instrument.   
+`attributes`: Sets the required attributes for the input to be written to the device.    
+`write_flag`: This is a flag that says if true, there exists a class property associated with this command.    
 
 ## createCommandParser(this)
 
