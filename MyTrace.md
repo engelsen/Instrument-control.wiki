@@ -24,7 +24,7 @@ The function creates an `inputParser` object for the class. This is used through
 
 ## parseInputs(this, default_flag)
 
-Loads the parsed quantities into the class variables. 
+Loads the parsed quantities from the Parser into the class properties. If the default flag is on, it sets all the class properties to the default.
 
 ## loadTrace(this, file_path)
 
