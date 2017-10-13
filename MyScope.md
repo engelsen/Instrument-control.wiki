@@ -1,6 +1,6 @@
 # MyScope
 
-`MyScope` is a subclass of `MyInstrument` for controlling oscilloscopes.
+`MyScope` is a subclass of `MyInstrument` for controlling oscilloscopes. Can connect to USB or TCPIP oscilloscopes. Utilizes SCPI commands.
 
 ## this=MyScope(name, interface, address, varargin)
 
