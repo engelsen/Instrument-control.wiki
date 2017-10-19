@@ -1,6 +1,6 @@
 # MyRsa
 
-MyRsa is a subclass of MyInstrument for controlling real time spectrum 
+MyRsa is a subclass of MyInstrument for controlling real time spectrum analyzers. In addition to the methods mentioned below, it also contains set functions (which sanitize inputs) and get functions for dependent variables. There are also callbacks for changing RSA settings.
 
 ## MyRsa(name, interface, address, varargin)
 
