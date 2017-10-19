@@ -1,4 +1,4 @@
-`MyRsa` is a subclass of `MyInstrument` for controlling real time spectrum analyzers. In addition to the methods mentioned below, it also contains set functions (which sanitize inputs) and get functions for dependent variables. There are also callbacks for changing RSA settings.
+`MyRsa` is a subclass of `MyInstrument` for controlling real time spectrum analyzers. In addition to the methods mentioned below, it also contains set functions (which sanitize inputs and update the GUI) and get functions for dependent variables. There are also callbacks for changing RSA settings.
 
 ## MyRsa(name, interface, address, varargin)
 
@@ -15,6 +15,10 @@ Creates the `CommandList` for the device, using the `addCommand` function from t
 ## reinitDevice(this)
 
 Reinitializes the RSA using the standard initial values set in `createCommandList`. Also sets the RSA to read continuously.
+
+## readStatus(this)
+
+Reads the properties of the device and updates the GUI.
 
 ## readSingle(this)
 
