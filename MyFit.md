@@ -7,6 +7,12 @@ The main goal of `MyFit` is to be a generalizeable fitting program where it is s
 The constructor function. Has only optional inputs to be provided in the form `ParameterName`, `ParameterValue`. The optional inputs are as follows:
 
 `fit_name`: The fit name to be used. This determines which fit the class is initialized with. The default is `linear`. The valid fit names are `linear`, `quadratic`, `exponential`, `lorentzian` and `gaussian`.   
+`Data`: This is a `MyTrace` object that contains the data to be fitted to. The data can be provided directly by giving a `MyTrace` object as input or by providing the optional `x` and `y` inputs.  
+`Fit`: This is a `MyTrace` object that contains the `xf` and `yf` values of the fitted output. It can also be initialized by the user if desired.  
+`x` and `y`: If these optional inputs are given and the `Data` MyTrace object is not, `x` and `y` are put into the `Data` field of the class.
+`enable_gui`: If enabled, the GUI is created.
+`enable_plot`: If enabled, the class will automatically plot the fit function with initial parameters as well as the fitted function after the fit is performed.  
+`plot_handle`: The plot handle the class will plot in.
 
 
 ## createGui(this)
