@@ -14,6 +14,26 @@ The constructor function. Has only optional inputs to be provided in the form `P
 `enable_plot`: If enabled, the class will automatically plot the fit function with initial parameters as well as the fitted function after the fit is performed.  
 `plot_handle`: The plot handle the class will plot in.
 
+## delete(this)
+
+Delete function for the 
+
+## createParser(this)
+
+Creates the `inputParser` that is used to parse the inputs of the constructor function.
+
+## parseInputs(this)
+
+Takes the inputs given to the `inputParser` and puts them into the appropriate properties of the class.
+
+
+## fitTrace (this)
+
+Performs the fit to the data, depending on the chosen model. Also triggers the `NewFit` event that other objects can use to hook into the `MyFit` framework.
+
+## doFit (this)
+
+Performs the fit (unless it is a `polyfit`) with the corresponding initial parameters, upper and lower bounds. Stores the metadata in the class.
 
 ## createGui(this)
 
