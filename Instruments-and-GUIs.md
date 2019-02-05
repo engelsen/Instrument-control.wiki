@@ -6,7 +6,7 @@ The level of generality of GUIs is higher or equal to that of the instrument cla
 
 An instrument object is embedded in its GUI app under then name `app.Instr`. Typical instantiation of instrument with its GUI looks like this
 ```MATLAB
-% This creates an instrument object that can be used independently from command line or in a script
+% This creates an instrument object that can be used from command line or in a script
 Instr=MyRsa(interface, address); 
 
 % This provides graphical interface
