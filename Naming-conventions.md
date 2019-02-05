@@ -1,6 +1,6 @@
 In the project the following conventions are widely adopted, understanding which facilitates the interpretation of code
 
-* Simple variables are named all lowercase, with underscore separating words, for example: `photon_count`, `plot_time`. I use this for strings, numbers and arrays.
+* Simple variables are named all lowercase, with underscore separating words, for example: `photon_count`, `plot_time`. This is used for strings, numbers and arrays.
 * Functions are named camelCase, first letter is small. For example: `plotSpectrum`, `acquireData`
 * Classes, objects and structures (which can be subreferenced using ".") are named CamelCase with first letter big. For example: `MyTrace`, `Device`. Internally inside class methods the instance is referred to as `this`, all lowercase. The exception is methods inside MATLAB apps where the instance name `app` is partially enforced by AppDesigner and therefore we also use `app` for consistency.
 * All classes from this project are called My____, for example, `MyTrace`, `MyInstrument`, `MyRsa`.
