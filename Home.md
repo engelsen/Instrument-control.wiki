@@ -37,8 +37,9 @@ The list below provides correspondence between instrument classes and physical d
 
 ## Project structure
 
+The code mostly follows [naming conventions](Naming-conventions)
 
-## Full list of content
+## List of content
 
 ### Classes
 
@@ -76,7 +77,7 @@ Other classes
 
 ### Utility functions
 
-1. [App utilities](App utilities) 
+1. [`App utilities`](App-utilities) - a set of functions that mimic subclassing of MATLAB apps.
 1. Tools for manipulations with local settings
 1. `runInstrument`
 1. `var2str`
