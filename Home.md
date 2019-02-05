@@ -74,7 +74,7 @@ Other classes
 1. `MyNewportUsbComm` - used to implement blocking communication with Newport usb driver, for example, in `MyTlb6700`.
 
 
-###Utility functions
+### Utility functions
 
 1. [App utilities](App utilities) 
 1. Tools for manipulations with local settings
