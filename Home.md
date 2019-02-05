@@ -40,9 +40,45 @@ The list below provides correspondence between instrument classes and physical d
 
 ## Full list of content
 
+### Classes
+
 GUI utilities
 1. [`DataAcquisitionMenu`](DataAcquisitionMenu) - root GUI that provides interface to start instrument control panels, `Daq` and any other routines specified by "run" files in the local base directory.
-2. `InstrumentManager` - app-based interface to local settings that store the information about connected instruments and their parameters.
+2. [`InstrumentManager`](InstrumentManager) - app-based interface to local settings that store the information about connected instruments and their parameters.
 
 Data structures
-1. 
+1. [`MyTrace`](MyTrace) - data structure that represents a list of y(x) values with additional information about units, acquisition conditions etc.
+2. [`MyAvgTrace`](MyAvgTrace) - derivative of `MyTrace` with averaging capabilities
+3. [`MyLog`](`MyLog`) - data structure that represents a record of vector values [y<sub>1</sub>(t) y<sub>2</sub>(t) y<sub>3</sub>(t) ...].
+4. [`MyMetadata`](MyMetadata) - object that is capable of storing and saving in a readable format a wide range of MATLAB data, including numerical and character arrays, cell arrays and structures with arbitrary nesting. Used as a part of `MyTrace` and `MyLog`, also instruments return measurement headers in the form of this object. 
+
+
+Instrument superclasses
+1. `MyDataSource` - class, defining the necessary minimum for being able to transfer data to MyDaq
+2. `MyInstrument` - class that implements the most basic (usually VISA-based) communication with instruments 
+3. `MyScpiInstrument` - extended capabilities to work with SCPI communication
+4. `MyZiLi` - initialization of a Zurich Instruments lock-in data server
+
+ 
+Measurement routines
+1. `MyPeakFineder`
+2. `MyDiodeLaserScan`
+1. `MyZiRingdown` - program for ringdown measurements of mechanical quality factors
+2. `MyZiScopeFt` - fft spectrum analyzer based on Zurich Instruments lock-in
+
+
+Other classes
+1. `MySingleton` - superclass of [singleton](https://ch.mathworks.com/matlabcentral/fileexchange/24911-design-pattern-singleton-creational) classes that are allowed to have only one instance at a time. `MyCollector` is a singleton class. 
+1. `MyClassParser` - extends the capabilities of MATLAB `inputParser` to handle the assignment of class properties, these objects are used in constructors of other classes.
+1. `MyNewDataEvent` - derivative of MATLAB `event.EventData` that is is sent to `MyDaq` with `NewData` and `NewDataWithHeaders` events by an Instrument object. Among other, contains the trace to be transferred and the instrument name.
+1. `MyNewportUsbComm` - used to implement blocking communication with Newport usb driver, for example, in `MyTlb6700`.
+
+
+###Utility functions
+
+1. [App utilities](App utilities) 
+1. Tools for manipulations with local settings
+1. `runInstrument`
+1. `var2str`
+1. `printSubs`, `str2substruct` and `substruct2str`
+1. `dirfind` - track code dependencies
