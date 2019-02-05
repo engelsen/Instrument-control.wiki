@@ -41,7 +41,7 @@ The list below provides correspondence between instrument classes and physical d
 ## Full list of content
 
 GUI utilities
-1. [`DataAcquisitionMenu`](https://www.google.com) - root GUI that provides interface to start instrument control panels, `Daq` and any other routines specified by "run" files in the local base directory.
+1. [`DataAcquisitionMenu`](../blob/master/DataAcquisitionMenu) - root GUI that provides interface to start instrument control panels, `Daq` and any other routines specified by "run" files in the local base directory.
 2. `InstrumentManager` - app-based interface to local settings that store the information about connected instruments and their parameters.
 
 Data structures
