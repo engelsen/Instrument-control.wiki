@@ -1,0 +1,1 @@
+Root GUI that provides interface to run instrument control panels and `MyDaq`, change local settings, change settings of `MyCollector` and get an overview of instrument classes. 
