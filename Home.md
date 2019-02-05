@@ -8,11 +8,9 @@ The main entities of the project are
 2. `MyCollector`, an object that always runs in the background and keeps track of all the instrument objects that are presently running. When an instrument object records new data trace, `MyCollector` receives a notification, collects the information about the state of the instruments that are presently running (these records are called "measurement headers"), and transmits this data further to `MyDaq` by triggering a `NewDataWithHeaders` event.   
 3. `MyDaq` that collects, displays and saves data traces together with the information about conditions (instrument parameters) at which they are acquired.
 
-Furthermore, there is a number of tools that extend the basic functionality
+Furthermore, there is a number of tools that extend the basic functionality, including
 1. `MyFit` implements interactive fitting procedures, e.g. employed in `MyDaq`.
-2. `MyLogger` is a generic object for recording, saving and displaying measurements taken at certain times, i.g. pressure or temperature readings.
-3. `DataAcquisitionMenu` - root GUI that provides interface to start instrument control panels, `Daq` and any other routines specified by "run" files in the local base directory.
-4. `InstrumentManager` - app-based interface to local settings that store the information about connected instruments and their parameters.
+2. `MyLogger` can be used for for recording, saving and displaying measurements taken over periodic intervals of time, e.g. pressure or temperature readings.
 
 
 ## Getting started
@@ -36,3 +34,15 @@ The list below provides correspondence between instrument classes and physical d
 * `MyPm` - powermeter Thorlabs PM100D
 * `MyLakeshore336` - temperature controller Lakeshore Model 336
 * `MyZiLi` - lock-in amplifiers Zurich Instruments UHFLI and MFLI
+
+## Project structure
+
+
+## Full list of content
+
+GUI utilities
+1. [`DataAcquisitionMenu`](https://www.google.com) - root GUI that provides interface to start instrument control panels, `Daq` and any other routines specified by "run" files in the local base directory.
+2. `InstrumentManager` - app-based interface to local settings that store the information about connected instruments and their parameters.
+
+Data structures
+1. 
