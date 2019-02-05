@@ -1,6 +1,6 @@
 ## Instantiation of GUIs
  
-Each instrument class (with rare exceptions) has a corresponding graphical user interface which can be found in [\GUIs folder](../blob/master/GUIs). Instrument GUIs are implemented as MATLAB apps and use a generic and mostly programmatic framework to establish the correspondence between instrument object properties and GUI control elements.  
+Each instrument class (with rare exceptions) has a corresponding graphical user interface which can be found in [GUIs folder](../../tree/master/GUIs). Instrument GUIs are implemented as MATLAB apps and use a generic and mostly programmatic framework to establish the correspondence between instrument object properties and GUI control elements.  
 
 The level of generality of GUIs is higher or equal to that of the instrument classes, i.e. sometimes the same GUI can be used with different instrument classes but no instruments have more than one GUI. For example, `GuiScope` works with all of the scope classes. 
 
@@ -58,7 +58,7 @@ Links can also be established with any kinds of uicontrols, not only edit fields
 The GUIs of some non-instrument subclasses like `MyLogger` and `MyZiRingdown` are implemented in the same way.
 
 ## App utilities
-`linkGuiElement` is one of the functions from [App utilities](../blob/master/Utility-functions/App-utilities). This set of functions mimics methods of a superclass from which all the instrument GUIs could be derived (unfortunately, MATLAB does not support subcalssing of apps as for R2018a). The other functions include
+`linkGuiElement` is one of the functions from [App utilities](../../tree/master/Utility%20functions/App%20utilities). This set of functions mimics methods of a superclass from which all the instrument GUIs could be derived (unfortunately, MATLAB does not support subcalssing of apps as for R2018a). The other functions include
 
 1. `relinkGuiElement` - change the target property assigned to a GUI control element
 1. `updateLinkedElement` and `updateLinkedGuiElements` - update the displayed value of one or all of the GUI elements, respectively. `updateLinkedElement` incorporates additional functionality rather than just assigning value, for example it can apply an arbitrary function before the assignment to ensure format correspondence. A single `updateLinkedElement` can be used for updating a limited number of elements more frequently than the others.
