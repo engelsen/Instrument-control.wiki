@@ -35,4 +35,4 @@ The list below provides correspondence between instrument classes and physical d
 * `MyHfWs` - wavelengthmeter HighFinesse WS6-200
 * `MyPm` - powermeter Thorlabs PM100D
 * `MyLakeshore336` - temperature controller Lakeshore Model 336
-* `MyZiLi` - lock-in amplifiers Zurich Instruments UHFLI and MFLI. 
+* `MyZiLi` - lock-in amplifiers Zurich Instruments UHFLI and MFLI
