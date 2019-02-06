@@ -45,7 +45,9 @@ end
 ```  
 In this example the instrument class defines an event `NewSetting` that is triggered whenever a new instrument setting is assigned (the change is typically confirmed by reading back the value from the physical device). We should stress here the fact that assignment of a single property triggers an update of all the GUI elements as in general instrument properties are not independent and changing one may affect some others. A good example of a set of dependent properties is `start_freq`, `stop_freq`, `span` and `center_freq` of MyRsa. Here setting `center_freq` clearly changes `start_freq` and `stop_freq`, which is adequately reflected by GUI controls since all the linked elements are updated when `center_freq` changes.  
 
-Linking statements can refer in general to any sub-property of app, for example the following statements are also valid
+
+## Capabilities of `linkGuiElement(app, Elem, tag)`
+Any app-based GUI can use `linkGuiElement` in the way described above, not only instrument control panels. In general linking statements can refer to any sub-property of `app`, for example the following assignments are valid
 ```MATLAB
 % Link control to the Period property of a timer object inside the app
 linkGuiElement(app, app.UpdateintervalsEditField, '.UpdTimer.Period'); 
@@ -53,9 +55,27 @@ linkGuiElement(app, app.UpdateintervalsEditField, '.UpdTimer.Period');
 % Link control to the lower Y limit of the axes inside the app
 linkGuiElement(app, app.yminEditField, '.Axes.YLim(1)'); 
 ```
-Links can also be established with any kinds of uicontrols, not only edit fields.    
+Links can also be established with any uicontrols, not only edit fields.
 
-The GUIs of some non-instrument subclasses like `MyLogger` and `MyZiRingdown` are implemented in the same way.
+`linkGuiElement` does not _always_ automatically assigns a callback for control value change. Rather it tries to automatically decide if such callback is indeed appropriate. In particular, a callback is not assigned if
+
+1. `Elem` already has `ValueChangedFcn` defined in AppDesigner.
+2. `Elem` is disabled or non-editable.
+3. `tag` refers to a read-only, Constant or Abstract property of an object within app.
+4. Name-value pair `'create_callback',false` is explicitly supplied to the function. 
+
+`linkGuiElement` can handle assignment of a logical variable to `uilamp` in order to create an indicator, like in the example below
+```MATLAB
+% Switch between two lamp colors based on the value of logical variable 'recording'
+% No callback is created in this case
+linkGuiElement(app, app.RecordingLamp, '.Instr.recording');
+```
+
+The behavior of `linkGuiElement` can be further customized using name-value pairs
+1. `in_proc_fcn` and `out_proc_fcn` - functions that are applied before the assignment to object property and before display, respectively. I.e. `app.(tag) = in_proc_fcn(Elem.Value)` and `Elem.Value=out_proc_fcn(app.(tag))`.
+1. `input_presc` - a special case of processing function, with it the correspondence becomes `app.(tag) = Elem.Value/input_presc` and vice versa `Elem.Value=app.(tag)*input_presc`.
+1. `elem_prop` - allows linking of other property than `Value` of the control, for example `Color`.
+1. `init_val_list` - option that is relevant to `uidropdown` linked to a command of `MyScpiInstrument` subclass that has an associated list of acceptable values. With `init_val_list, true` the uidropdown content is initialized using the command list of values. 
 
 ## App utilities
 `linkGuiElement` is one of the functions from [App utilities](../../tree/master/Utility%20functions/App%20utilities). This set of functions mimics methods of a superclass from which all the instrument GUIs could be derived (unfortunately, MATLAB does not support subcalssing of apps as for R2018a). The other functions include
