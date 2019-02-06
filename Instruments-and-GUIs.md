@@ -81,7 +81,7 @@ The behavior of `linkGuiElement` can be further customized using name-value pair
 `linkGuiElement` is one of the functions from [App utilities](../../tree/master/Utility%20functions/App%20utilities). This set of functions mimics methods of a superclass from which all the instrument GUIs could be derived (unfortunately, MATLAB does not support subcalssing of apps as for R2018a). The other functions include
 
 1. `relinkGuiElement` - change the target property assigned to a GUI control element
-1. `updateLinkedElement` and `updateLinkedGuiElements` - update the displayed value of one or all of the GUI elements, respectively. `updateLinkedElement` incorporates additional functionality rather than just assigning value, for example it can apply an arbitrary function before the assignment to ensure format correspondence. A single `updateLinkedElement` can be used for updating a limited number of elements more frequently than the others.
+1. `updateLinkedElement` and `updateLinkedGuiElements` - update the displayed value of one or all of the GUI elements, respectively. A single `updateLinkedElement` is useful for updating a limited number of elements more frequently than the others.
 1. `updateGui`, pseudonym for `updateLinkedGuiElements`. The main idea is that this function can (but does not has to) be overloaded by an app method to incorporate additional functionality like updating accessibility of control elements or updating data in axes. 
 1. `genericValueChanged` - generic callback function that is assigned by `linkGuiElement` to `app.Element.ValueChangedFcn`. 
 1. `initInstrGui` - relevant for `MyScpiInstrument` subclasses. Does not do anything except for assigning listeners for `NewData` and `PropertyRead` events that update GUI.
