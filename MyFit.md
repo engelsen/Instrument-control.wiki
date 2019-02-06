@@ -1,6 +1,6 @@
 # MyFit
 
-The main goal of `MyFit` is to be a generalizeable fitting program where it is simple to add new fits. It has sliders to adjust initial parameters, and the corresponding function can be viewed along with the data in a plot. 
+The main goal of `MyFit` is to be a generalizeable fitting program where it is simple to add new fits. It has sliders to adjust initial parameters, and the corresponding function can be viewed along with the data in a plot. The GUI is fully programmatically generated.
 
 ## this=MyFit(varargin)
 
@@ -13,30 +13,24 @@ The constructor function. Has only optional inputs to be provided in the form `P
 `enable_gui`: If enabled, the GUI is created.
 `enable_plot`: If enabled, the class will automatically plot the fit function with initial parameters as well as the fitted function after the fit is performed.  
 `plot_handle`: The plot handle the class will plot in.
+`base_dir`: Base directory for saving.
+`session_name`: Folder name in which the files are put.
+`session_name`: File name for the files saved.
 
-## delete(this)
+## addFit(this, fit_name, fit_function, fit_tex, fit_params, fit_param_names)
 
-Delete function for the class. Cleans up lines plotted by the instance. Called by the close function of the GUI.
+Adds a model to the list of models. This is the main function used to add new models to the program. Examples can be found in the `createFitStruct` function. The function automatically generates an anonymous function corresponding to the model, to aid the plotting of the model with the given initial parameters from the GUI.
 
-## createParser(this)
-
-Creates the `inputParser` that is used to parse the inputs of the constructor function.
-
-## parseInputs(this)
-
-Takes the inputs given to the `inputParser` and puts them into the appropriate properties of the class.
-
-## addFit(this)
-
-Adds a model to the list of models. The function automatically generates an anonymous function corresponding to the model, to aid the plotting of the model with the given initial parameters from the GUI.
+Explanation of input parameters:
+`fit_name`: The name given to the fit. This is used to initialize the class with the correct model. Should be a string.
+`fit_function`: The function used to fit, with fit parameters. Should be written in standard MATLAB form. Should be a string.
+`fit_tex`: The TeX string for display in the GUI. This is what is displayed at the top of the window. Should be a string.
+`fit_params`: A list of the fit parameters used in the fit function. Should be a cell of strings. Must be valid variable names.
+`fit_param_names`: The names (for the GUI) of each fit parameter. Should be a cell of strings.
 
 ## createFitStruct(this)
 
 Uses the `addFit` function to populate the `struct` which contains the details of each model. 
-
-## plotFit(this)
-
-Plots the currently saved fit using `MyTrace` capabilities. 
 
 ## fitTrace (this)
 
@@ -53,10 +47,6 @@ Generates initial parameters depending on the data and the chosen model. The fun
 ## createGui(this)
 
 This function creates the GUI. It uses sliders from Java (`JSlider`) through the `uicomponent` package. It also relies on GUI Layouts from the `uix` package to make the GUI resizeable. Notably, it is capable of generating a GUI from any fit function and has a `switch/case` block for customization according to fit function. The panels at the bottom allow adjustment of the initial parameters through edit boxes and slider bars. If `enable_plot` is on and a `plot_handle` is provided to the class, the fit function described by the given initial parameters is plotted live in the given `plot_handle`. This allows the user to compare the initial parameters to the data in a hopefully intuitive way.
-
-## updateGui(this)
-
-Used to update the GUI if the initial parameters for the fit is changed elsewhere, one example being when a fit is performed and the new initial parameters are set to the fitted parameters.
 
 ## plotInitFun(this)
 
