@@ -36,6 +36,22 @@ If a new fit is added, for standard functionality it will suffice to add it here
 
 ### createUserGuiStruct(this)
 
+This `struct` effectively gives the `createGui` function instructions on how to make the user panel in the GUI. The user panel is organized in different tabs, each of which have fields for editing or displaying variables. In the `UserGui` `struct`, these are organized in two substructures named `Fields` and `Tabs`. A tab is added by adding a new field under `this.UserGui.Tabs`. Every tab must have a `tab_title` (a string) field and a `Children` field (a cell). The fields are added using the `addUserField` function.
+
+### addUserField(this, parent, tag, title, init_val,varargin)
+
+Required parameters:  
+`parent`: The parent tab for the user field. The tab must be created prior to creating the field.   
+`tag`: The tag is the variable name of the GUI element. This must be a unique name, no other GUI element can have the same name.  
+`title`: This is the text written to the left of the field in the GUI.   
+`init_val`: This is the initial value of the field during startup.  
+
+Optional name-value pairs:  
+`enable_flag`: This lets you add a field which cannot be edited. Default value is 'on'. If you wish to have an uneditable field, set this to 'off'. 
+`Callback`: This lets you add a callback for the user field, which is run whenever the field is edited. 
+`conv_factor`: This lets you have a conversion factor for display purposes. E.g. if you want the field to be in MHz, you can set this to 1e6. 
+
+The function adds a new field to a tab in the user panel. This is done by adding new fields to the `UserGui` `struct`, which is then read by `createGui` during initialization of the GUI. Every user field has an associated dynamic property which is added during initialization of the class. This dynamic property is a dependent property, which uses the GUI value as a single point of truth. The dynamic properties are added using the function `addUserProp` and use the generic set and get functions `getUserVal` and `setUserVal`. 
 
 
 ### fitTrace (this)
