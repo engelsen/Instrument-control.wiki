@@ -9,7 +9,7 @@ The main entities of the project are
 3. `MyDaq` that collects, displays and saves data traces together with the information about conditions (instrument parameters) at which they are acquired.
 
 Furthermore, there is a number of tools that extend the basic functionality, including
-1. `MyFit` implements interactive fitting procedures, e.g. employed in `MyDaq`.
+1. [`MyFit`](MyFit) implements interactive fitting procedures, e.g. employed in `MyDaq`.
 2. `MyLogger` can be used for for recording, saving and displaying measurements taken over periodic intervals of time, e.g. pressure or temperature readings.
 
 
