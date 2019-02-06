@@ -1,6 +1,6 @@
 # MyFit
 
-The main goal of `MyFit` is to be a generalizeable fitting program where it is simple to add new fits. It has sliders to adjust initial parameters, and the corresponding function can be viewed along with the data in a plot. The GUI is fully programmatically generated.
+The main goal of `MyFit` is to be a generalizeable fitting program where it is simple to add new fits. It has sliders to adjust initial parameters, and the corresponding function can be viewed along with the data in a plot. The GUI is fully programmatically generated. To learn how to add a new fit to the class, read the `addFit` and `createFitsStruct` documentation.
 
 ## this=MyFit(varargin)
 
@@ -30,7 +30,9 @@ Explanation of input parameters:
 
 ## createFitStruct(this)
 
-Uses the `addFit` function to populate the `struct` which contains the details of each model. This serves as a list of the models available in the class. It is here that extra models should be added. If a new fit is added, for standard functionality it will suffice to add it here. If you wish to customize the fitting routine, edit the `fitTrace` method. If it is desired to add some extra parameters (under the userpanel) for display after fitting, the `createUserGuiStruct` function should be edited, as well as the `calcUserParams` function.
+Uses the `addFit` function to populate the `struct` which contains the details of each model. This serves as a list of the models available in the class. It is here that extra models should be added. Functionally, it works by creating a `struct` containing information about all the available fits. The `createGui` function uses this struct and the user's choice of fit to generate the GUI.
+
+If a new fit is added, for standard functionality it will suffice to add it here. If you wish to customize the fitting routine, edit the `fitTrace` method. If it is desired to add some extra parameters (under the userpanel) for display after fitting, the `createUserGuiStruct` function should be edited, as well as the `calcUserParams` function.
 
 ## fitTrace (this)
 
