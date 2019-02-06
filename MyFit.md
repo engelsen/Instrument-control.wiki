@@ -13,24 +13,24 @@ The constructor function. Has only optional inputs to be provided in the form `P
 `enable_gui`: If enabled, the GUI is created.
 `enable_plot`: If enabled, the class will automatically plot the fit function with initial parameters as well as the fitted function after the fit is performed.  
 `plot_handle`: The plot handle the class will plot in.
-`base_dir`: Base directory for saving.
-`session_name`: Folder name in which the files are put.
-`session_name`: File name for the files saved.
+`base_dir`: Base directory for saving.   
+`session_name`: Folder name in which the files are put.   
+`session_name`: File name for the files saved.   
 
 ## addFit(this, fit_name, fit_function, fit_tex, fit_params, fit_param_names)
 
 Adds a model to the list of models. This is the main function used to add new models to the program. Examples can be found in the `createFitStruct` function. The function automatically generates an anonymous function corresponding to the model, to aid the plotting of the model with the given initial parameters from the GUI.
 
-Explanation of input parameters:
-`fit_name`: The name given to the fit. This is used to initialize the class with the correct model. Should be a string.
-`fit_function`: The function used to fit, with fit parameters. Should be written in standard MATLAB form. Should be a string.
-`fit_tex`: The TeX string for display in the GUI. This is what is displayed at the top of the window. Should be a string.
-`fit_params`: A list of the fit parameters used in the fit function. Should be a cell of strings. Must be valid variable names.
-`fit_param_names`: The names (for the GUI) of each fit parameter. Should be a cell of strings.
+Explanation of input parameters:   
+`fit_name`: The name given to the fit. This is used to initialize the class with the correct model. Should be a string.   
+`fit_function`: The function used to fit, with fit parameters. Should be written in standard MATLAB form. Should be a string.   
+`fit_tex`: The TeX string for display in the GUI. This is what is displayed at the top of the window. Should be a string.   
+`fit_params`: A list of the fit parameters used in the fit function. Should be a cell of strings. Must be valid variable names.   
+`fit_param_names`: The names (for the GUI) of each fit parameter. Should be a cell of strings.   
 
 ## createFitStruct(this)
 
-Uses the `addFit` function to populate the `struct` which contains the details of each model. 
+Uses the `addFit` function to populate the `struct` which contains the details of each model. This serves as a list of the models available in the class. It is here that extra models should be added. If a new fit is added, for standard functionality it will suffice to add it here. If you wish to customize the fitting routine, edit the `fitTrace` method. If it is desired to add some extra parameters (under the userpanel) for display after fitting, the `createUserGuiStruct` function should be edited, as well as the `calcUserParams` function.
 
 ## fitTrace (this)
 
