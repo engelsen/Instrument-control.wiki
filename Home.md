@@ -5,12 +5,12 @@ The main goal of this project is to create an object oriented way of controlling
 The main entities of the project are
 
 1. Instrument classes (most of which are derived from `MyInstrument`) that communicate with physical devices, acquire data and send it to `MyCollector` using `NewData` event.
-2. `MyCollector`, an object that always runs in the background and keeps track of all the instrument objects that are presently running. When an instrument object records new data trace, `MyCollector` receives a notification, collects the information about the state of the instruments that are presently running (these records are called "measurement headers"), and transmits this data further to `MyDaq` by triggering a `NewDataWithHeaders` event.   
+2. `MyCollector`, an object that always runs in the background and keeps track of all the running instrument objects. When an instrument object records a new data trace, `MyCollector` receives a notification, collects the information about the state of the running instruments (these records are called "measurement headers"), and transmits this data further to `MyDaq` by triggering a `NewDataWithHeaders` event.   
 3. `MyDaq` that collects, displays and saves data traces together with the information about conditions (instrument parameters) at which they are acquired.
 
 Furthermore, there is a number of tools that extend the basic functionality, including
 1. [`MyFit`](MyFit) implements interactive fitting procedures, e.g. employed in `MyDaq`.
-2. `MyLogger` can be used for for recording, saving and displaying measurements taken over periodic intervals of time, e.g. pressure or temperature readings.
+2. `MyLogger` can be used for for recording, saving and displaying measurements taken periodically, e.g. pressure or temperature readings.
 
 
 ## Getting started
@@ -19,7 +19,7 @@ Furthermore, there is a number of tools that extend the basic functionality, inc
 
 
 ## Supported devices
-The list below provides correspondence between instrument classes and physical devices with which they were tested with. Classes may also be compatible with other devices of the same vendor and similar model.  
+The list below provides correspondence between instrument classes and physical devices with which they were tested. Classes may also be compatible with other devices from the same vendor and/or similar models.  
 
 * `MyDpo` -  scopes Tektronix DPO4034, DPO3034
 * `MyDso` - scope Agilent DSO7034A
@@ -50,8 +50,8 @@ GUI utilities
 Data structures
 1. [`MyTrace`](MyTrace) - data structure that represents a list of y(x) values with additional information about units, acquisition conditions etc.
 2. [`MyAvgTrace`](MyAvgTrace) - derivative of `MyTrace` with averaging capabilities
-3. [`MyLog`](`MyLog`) - data structure that represents a record of vector values [y<sub>1</sub>(t) y<sub>2</sub>(t) y<sub>3</sub>(t) ...].
-4. [`MyMetadata`](MyMetadata) - object that is capable of storing and saving in a readable format a wide range of MATLAB data, including numerical and character arrays, cell arrays and structures with arbitrary nesting. Used as a part of `MyTrace` and `MyLog`, also instruments return measurement headers in the form of this object. 
+3. [`MyLog`](`MyLog`) - data structure which represents a record of vector values [y<sub>1</sub>(t) y<sub>2</sub>(t) y<sub>3</sub>(t) ...].
+4. [`MyMetadata`](MyMetadata) - object which is capable of storing and saving a wide range of MATLAB data in a readable format, including numerical and character arrays, cell arrays and structures with arbitrary nesting. Used as a part of `MyTrace` and `MyLog`, also instruments return measurement headers in the form of this object. 
 
 
 Instrument superclasses
