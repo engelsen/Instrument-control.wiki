@@ -1,6 +1,6 @@
-`MyInstrument` is the superclass for all the instruments. Its main features are generalized methods of reading, writing and connecting to instruments, as well as the deletion method for the objects, which ensures deletion and closing of the instrument object. In addition, the `addCommand`, `createCommandParser` and `writeProperty` functions are meant to ease implementation of commands in the subclasses.
+`MyInstrument` is the superclass for instruments that use some kind of object for communication, like in the case of VISA, TCPIP or serial communication protocols. Its main features are generalized methods of reading, writing and connecting to instruments, as well as the deletion method for the objects, which ensures deletion and closing of the instrument object. In addition, the `addCommand`, `createCommandParser` and `writeProperty` functions are meant to ease implementation of commands in the subclasses.
 
-## MyInstrument(name, interface, address, varargin)
+## MyInstrument(interface, address, varargin)
 
 Class constructor. Sets the name, interface and communication address of the device. Optional inputs is the GUI string, which gives the name of the .fig file used to create the GUI. The constructor sets the class property 'enable_gui' to true if a GUI string is given and false if a GUI string is not given. This flag can be used to implement optional commands for updating the GUI in the subclasses.
 
@@ -59,7 +59,3 @@ Checks if the device object is open and returns true if it is and false if it is
 ## delete(this)
 
 Class deconstructor. Closes and deletes the instrument object.
-
-## createParser(this)
-
-Creates the input parser for the class constructor.
