@@ -10,6 +10,7 @@ In "Menu title" it is possible to specify the displayed name of the instrument, 
 
 "Startup options" invokes a dialog to specify arguments that are supplied to the instrument constructor on startup as name-value pairs. The number of these arguments is arbitrary and their values are stored in local settings.
 
-New instruments can be found using "Find instruments" tab. **Important**: devices only appear in this tab if they are connected in NI MAX, but the device address can always be specified manually in the "Properties" tab. 
+New instruments can be found using "Find instruments" tab. 
+**Important**: devices only appear in this tab if they are connected in NI MAX, but the device address can always be specified manually in the "Properties" tab. 
 
 Changes made to the `InstrumentList` using `InstrumentManager` need to be manually saved by pressing "Save changes".  
