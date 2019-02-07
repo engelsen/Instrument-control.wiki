@@ -8,10 +8,47 @@ The concept of instrument class is more to access the most intensely used subset
 It is the easiest to add new instrument class to the package if the hardware supports SCPI communication language and the VISA protocol. Examples of such classes are `MyDpo` and `MyRsa`. 
 
 Making a new class in this case consists of only two steps
-1. Making a list `addCommand` statements that contain SCPI commands referring to relevant settings. These commands are placed by convention in `createCommandList` method that is executed during the class construction.
-2. Creating some kind of "readTrace" method that reads data from the device, assigns it to `Trace` property and triggers `NewData` event.   
+1. Make a list `addCommand` statements that contain SCPI commands referring to relevant settings. These commands are placed by convention in `createCommandList` method that is executed during the class construction.
+2. If the instrument is supposed to acquire traces, create some kind of "readTrace" method that reads data from the device, assigns it to `Trace` property and triggers `NewData` event to send the data to `MyDaq`.
+
+Example below shows an implementation of a simple class containing a two commands, `trig_lev` and `trig_slope`
+```matlab
+methods (Access=protected)
+    function createCommandList(this)
+        % trigger level
+        addCommand(this, 'trig_lev', ':TRIGger:A:LEVel', 'default',1,...
+            'fmt_spec','%e');
+        % trigger slope
+        addCommand(this, 'trig_slope', ':TRIGger:A:EDGE:SLOpe',...
+            'default', 'RISe', 'val_list',{'RISe','FALL'}, 'fmt_spec','%s');
+        % Other commands can go next
+    end
+end
+
+methods (Access=public)
+    % Class constructor
+    function this=MyNewInstrClass(interface, address, varargin)
+        % Call the constructor of superclass explicitly 
+        this@MyScpiInstrument(interface, address, varargin{:});
+        % Customize Trace and the other properties, e.g. device
+        % communication parameters
+        this.Trace.name_x='Time';
+        this.Trace.name_y='Voltage';
+    end
+        
+    function readTrace(this)
+        .... % Read x and y from the device
+
+        this.Trace.x = x;
+        this.Trace.y = y;
+        triggerNewData(this);
+    end
+end
+```   
 
 ## Subclasses of `MyInstrument`
+If an instrument does not communicate using SCPI commands but still uses VISA, serial or TCPIP protocol it is typically still useful to make it a subclass of `MyInstrument`, which is more generic than `MyScpiInstrument`. This class implements creation/deletion of the communication object and opening/closing communication. 
+
 
 ## Isolated instruments
 Some instruments may be not derived from any of the classes in this package, they do not send data to `MyDaq` in this case. Creating such instrument class is meaningful when it is intended not to acquire traces but to provide information about measurement conditions. For example, `MyHfWs` is a class that reads wavelength which is added to the metadata of all traces acquired by other instruments if this instrument is running.
