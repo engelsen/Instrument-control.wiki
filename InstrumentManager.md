@@ -2,7 +2,7 @@ GUI for handling `InstrumentList`
 
 ![](https://github.com/engelsen/Instrument-control/wiki/figures/InstrumentManager.png)
 
-Fields "interface" and "address" are supplied to the instrument object constructor as primary arguments. By convention, there arguments are omitted when the corresponding fields are empty.
+Fields "interface" and "address" are supplied to the instrument object constructor as primary arguments. By convention, there arguments are omitted when the corresponding fields are empty. In general the meaning of these fields is class-dependent (their use depending on the class implementation). For the values acceptable in the most common case, i.e. if the control class is derived from [`MyInstrument`](MyInstrument), see the page dedicated to the superclass.
 
 "Show in Daq" checkbox defines if the instruments appear in the drop-down menu of the GUI of `MyDaq`.
 
