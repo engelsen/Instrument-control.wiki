@@ -11,7 +11,7 @@ Making a new class in this case consists of only two steps
 1. Make a list `addCommand` statements that contain SCPI commands referring to relevant settings. These commands are placed by convention in `createCommandList` method that is executed during the class construction.
 2. If the instrument is supposed to acquire traces, create some kind of "readTrace" method that reads data from the device, assigns it to `Trace` property and triggers `NewData` event to send the data to `MyDaq`.
 
-Example below shows an implementation of a simple class containing a two commands, `trig_lev` and `trig_slope`
+Example below shows the implementation of a simple class containing two commands, `trig_lev` and `trig_slope`
 ```matlab
 methods (Access=protected)
     function createCommandList(this)
