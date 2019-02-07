@@ -47,7 +47,7 @@ end
 ```   
 
 ## Subclasses of `MyInstrument`
-If an instrument does not communicate using SCPI commands but still uses VISA, serial or TCPIP protocol it is typically still useful to make it a subclass of `MyInstrument`, which is more generic than `MyScpiInstrument`. This class implements creation/deletion of the communication object and opening/closing communication. 
+If an instrument does not communicate using SCPI commands but still uses VISA, serial or TCPIP protocol it is typically still useful to make it a subclass of [`MyInstrument`](MyInstrument), which is more generic than `MyScpiInstrument`. This class implements creation/deletion of the communication object and opening/closing communication. 
 
 
 ## Isolated instruments
