@@ -22,7 +22,7 @@ Run files can carry additional information specified in their comment headers as
 ```
 results in that the run file is shown in `DataAcquisitionMenu` by not in the dropdown of `MyDaq` GUI. 
 
-Example of a "run file"
+Example of a "run" file:
 ```matlab
 %show_in_daq=true
 function runDiodeLaserScan()
