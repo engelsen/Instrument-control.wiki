@@ -49,6 +49,12 @@ end
 ## Subclasses of `MyInstrument`
 If an instrument does not communicate using SCPI commands but still uses VISA, serial or TCPIP protocol it is typically still useful to make it a subclass of [`MyInstrument`](MyInstrument), which is more generic than `MyScpiInstrument`. This class implements creation/deletion of the communication object and opening/closing communication. 
 
+## Subclasses of `MyDataSource`
+Should be used when physical device uses a non-standard communication protocol but acquires traces.
 
 ## Isolated instruments
-Some instruments may be not derived from any of the classes in this package, they do not send data to `MyDaq` in this case. Creating such instrument class is meaningful when it is intended not to acquire traces but to provide information about measurement conditions. For example, `MyHfWs` is a class that reads wavelength which is added to the metadata of all traces acquired by other instruments if this instrument is running.
+Some instruments may be not derived from any of the classes in this package. Creating such instrument class is meaningful when 
+1. The instrument is intended not to acquire measurement traces and send them to `MyDaq` but rather to provide information about measurement conditions. 
+2. The physical device uses a communication protocol that is not covered by `MyInstrument`
+
+For example, `MyHfWs` is a class that reads wavelength which is added to the metadata of all traces acquired by other instruments if this instrument is running.
