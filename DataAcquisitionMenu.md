@@ -1,4 +1,4 @@
-Root GUI that provides interface to run instrument control panels and `MyDaq`, change local settings, change settings of `MyCollector` and get an overview of instrument classes.
+`DataAcquisitionMenu` is a root GUI that provides interface to run instrument control panels and `MyDaq`, change local settings, change settings of `MyCollector` and get an overview of instrument classes.
 
 ## Programs tab
 ![](https://github.com/engelsen/Instrument-control/wiki/figures/DaqMenu-main-tab.png)
@@ -16,4 +16,28 @@ A program from the list can be started by pushing the "Run" button. In the case 
 ## "run" files
 Users can add entries to the list, displayed in `DataAcquisitionMenu` and in the drop-down menu of the GUI of `MyDaq` by adding "run". Run files are MATLAB function, which are located in the local base directory and which name starts with "run". In general there are no restrictions on the content of run files and operations it performs.
 
-Run files can be customized using 
+Run files can carry additional information specified in their comment headers as `%property=value`. This information is processed by the utility function `menuFromRunFiles` that `DataAcquisitionMenu` and `MyDaq` use to compose the displayed lists. For example the statement
+```matlab
+%show_in_daq=false
+```
+results in that the run file is shown in `DataAcquisitionMenu` by not in the dropdown of `MyDaq` GUI. 
+
+Example of a "run file"
+```matlab
+%show_in_daq=true
+function runDiodeLaserScan()
+    % Get the unique instance of MyCollector
+    C = MyCollector.instance();
+    
+    name='DiodeLaserScan';
+    if ~ismember(name, C.running_instruments)
+        % Create an instrument instance
+        Instr=DiodeLaserScan('Scope','DPO4034_2','Laser','ECDL850He3',...
+            'name','DiodeLaserScan');
+        % Add instrument to Collector
+        addInstrument(C, Instr);
+    else
+        warning('DiodeLaserScan is already running')
+    end
+end
+```
