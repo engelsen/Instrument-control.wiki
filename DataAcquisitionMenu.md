@@ -14,7 +14,7 @@ A program from the list can be started by pushing the "Run" button. In the case 
 "Instrument manager" button opens [`InstrumentManager`](InstrumentManager) that can be used to add/remove instruments to the local configuration.
 
 ## "run" files
-Users can add entries to the list, displayed in `DataAcquisitionMenu` and in the drop-down menu of the GUI of `MyDaq` by adding "run". Run files are MATLAB function, which are located in the local base directory and which name starts with "run". In general there are no restrictions on the content of run files and operations it performs.
+Users can add entries to the list, displayed in `DataAcquisitionMenu` and in the drop-down menu of the GUI of `MyDaq` by adding "run". Run files are MATLAB functions which have no input arguments, located in the local base directory and have names starting with "run". In general there are no further restrictions on the content of run files and operations it performs. `DataAcquisitionMenu` displays the comment headers of these files in the File header field. 
 
 Run files can carry additional information specified in their comment headers as `%property=value`. This information is processed by the utility function `menuFromRunFiles` that `DataAcquisitionMenu` and `MyDaq` use to compose the displayed lists. For example the statement
 ```matlab
