@@ -57,7 +57,7 @@ linkGuiElement(app, app.yminEditField, '.Axes.YLim(1)');
 ```
 Links can also be established with any uicontrols, not only edit fields.
 
-`linkGuiElement` does not _always_ automatically assign a callback for control value change. Rather it tries to automatically decide if such callback is indeed appropriate. In particular, a callback is not assigned if
+`linkGuiElement` does not _always_ automatically assign a callback for control value change. Rather it tries to decide if such callback is indeed appropriate. In particular, a callback is not assigned if
 
 1. `Elem` already has `ValueChangedFcn` defined in AppDesigner.
 2. `Elem` is disabled or non-editable.
@@ -72,7 +72,7 @@ linkGuiElement(app, app.RecordingLamp, '.Instr.recording');
 ```
 
 The behavior of `linkGuiElement` can be further customized using name-value pairs
-1. `in_proc_fcn` and `out_proc_fcn` - functions that are applied before the assignment to object property and before display, respectively. I.e. `app.(tag) = in_proc_fcn(Elem.Value)` and `Elem.Value=out_proc_fcn(app.(tag))`.
+1. `in_proc_fcn` and `out_proc_fcn` - functions that are applied before the assignment to object property and before the display, respectively. I.e. `app.(tag) = in_proc_fcn(Elem.Value)` and `Elem.Value=out_proc_fcn(app.(tag))`.
 1. `input_presc` - a special case of processing function, with it the correspondence becomes `app.(tag) = Elem.Value/input_presc` and vice versa `Elem.Value=app.(tag)*input_presc`.
 1. `elem_prop` - allows linking of other property than `Value` of the control, for example `Color`.
 1. `init_val_list` - option that is relevant to `uidropdown` linked to a command of `MyScpiInstrument` subclass that has an associated list of acceptable values. With `init_val_list, true` the uidropdown content is initialized using the command list of values. 
