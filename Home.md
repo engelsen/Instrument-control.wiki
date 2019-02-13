@@ -10,12 +10,12 @@ The main entities of the project are
 
 Furthermore, there is a number of tools that extend the basic functionality, including
 1. [`MyFit`](MyFit) implements interactive fitting procedures, e.g. employed in `MyDaq`.
-2. `MyLogger` can be used for for recording, saving and displaying measurements taken periodically, e.g. pressure or temperature readings.
+2. [`MyLogger`](Logger) can be used for for recording, saving and displaying measurements taken periodically, e.g. pressure or temperature readings.
 
 
 ## Getting started
 1. Run `Setup.mlapp` which will create a local base directory for the software that contains a file with local settings and script-like "run files" for custom programs.
-2. Run `DataAcquisitionMenu` and add instruments using `InstrumentManager`
+2. Run `DataAcquisitionMenu` and add instruments using `InstrumentManager`.
 
 
 ## Supported devices
