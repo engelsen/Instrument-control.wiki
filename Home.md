@@ -62,7 +62,7 @@ Instrument superclasses
 
  
 Measurement routines
-1. `MyPeakFineder`
+1. `MyPeakFinder`
 2. `MyDiodeLaserScan`
 1. `MyZiRingdown` - program for ringdown measurements of mechanical quality factors
 2. `MyZiScopeFt` - fft spectrum analyzer based on Zurich Instruments lock-in
