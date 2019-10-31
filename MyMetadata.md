@@ -1,6 +1,6 @@
 Data classes in this project (`MyTrace` and `MyLog`) have the ability to be saved in a readable text format, which is useful for transparency and compatibility with analysis software. The data classes not only store numeric values, but also metadata which contains additional information. The additional information can include the state of instruments during the acquisition, as in the case of `MyTrace`, or time labels, as in the case of `MyLog`. This additional information is stored and handled in the form of `MyMetadata` objects.
 
-The main function of `MyMetadata` is saving and loading complex data structures in a readable format. Metadata is organized as a set of "fields", each of which includes a set of "parameters". Parameters are saved with their values and comments that briefly explain their meaning. The values of parameters can be not only simple variables, but also structures, arrays or any combinations of the above. 
+The main function of `MyMetadata` is saving and loading complex data structures in a readable format. Metadata is organized as a set of "fields", each of which includes a set of "parameters". Parameters are saved with their values and comments that briefly explain their meaning. The values of parameters can be not only simple variables, but also structures, arrays or any combinations of the above.
 
 Example of metadata for `MyTrace`:
 ```
@@ -25,7 +25,7 @@ offset1      	0          	% (V)
 scale1       	0.05       	% Channel y scale (V/div)
 ....
 ```
-Here there are 4 fields: "Info", "AcquiringInstrument" and "DPO3034". 
+Here there are 4 fields: "Info", "AcquiringInstrument" and "DPO3034".
 
 ## Methods
 
@@ -34,7 +34,7 @@ Constructor with formatting options specified as optional name-value pairs
 
 ### save(this, filename)
 
-### load(this, filename)
+### MyMetadata.load(filename)
 
 ### addField(this, field_name)
 Create a new field.
@@ -44,6 +44,3 @@ Add parameter to a field.
 
 ### addObjProp(this, Obj, tag, varargin)
 Equivalent to `addParam(this, field_name, tag, Obj.(tag), varargin)` for metadata with single field. This is a useful abbreviation, e.g., when manually creating metadata from instrument properties.
-
-### addMetadata(this, Metadata)
-Combine two metadata objects in one (add all the fields of another `MyMetadata` object to this one).

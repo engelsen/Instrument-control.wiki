@@ -1,3 +1,5 @@
+## !This page is completely outdated
+
 `MyInstrument` is the superclass for instruments that use some kind of object for communication, like in the case of VISA, TCPIP or serial communication protocols. Its main features are generalized methods of reading, writing and connecting to instruments, as well as the deletion method for the objects, which ensures deletion and closing of the instrument object. In addition, the `addCommand`, `createCommandParser` and `writeProperty` functions are meant to ease implementation of commands in the subclasses.
 
 ## MyInstrument(interface, address, varargin)
@@ -7,7 +9,7 @@ Class constructor. Sets the name, interface and communication address of the dev
 ## addCommand(this, tag, command, varargin)
 
 Usage:
-    
+
     addCommand(this,'average_no','TRAC3:DPSA:AVER:COUN %d',',1,'attributes',{{'numeric'}},'write_flag',true);
 
 The `addCommand` is the most basic method for the `commandParser`. Essentially, it adds a command to the `CommandList`, with an associated tag that can then be used to refer to the command later. The tag can also be the name of the property the parser modifies. Under `varargin` some optional properties can be set:
@@ -23,7 +25,7 @@ This function uses the `CommandList` to generate an `inputParser`.
 ## writeProperty(this, varargin)
 
 Usage:
-    
+
     writeProperty(this,'average_no',this.average_no);
 
 This method writes the 'input' to the property associated with the tag. Multiple tags and inputs can be given.
@@ -31,7 +33,7 @@ This method writes the 'input' to the property associated with the tag. Multiple
 ## readProperty(this, varargin)
 
 Usage:
-    
+
     result=readProperty(this, 'average_no')
 
 This method reads the property of the device associated with the tags you put in. Multiple tags can be given. The outcomes are stored in the `result` struct with fields given by the tags. Above, the answer from the instrument will be stored in `result.average_no`.
