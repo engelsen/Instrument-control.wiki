@@ -1,41 +1,66 @@
-## ! This page is outdated
+The package contains a number of classes that implement communication with various physical hardware. At the same time one of the main goals of this package is to provide a simple framework for creating new instrument classes and incorporating them in the data acquisition system with minimum effort.
 
-The package contains a number of classes that implement communication with various physical hardware. At the same time one of the main goals of this package is to provide a simple framework for creating new instrument classes and incorporating them in the data acquisition system with minimum efforts.
+By concept, every instrument class is made to provide access to an intensely used subset of the functionality of physical devices rather than to provide comprehensive remote access capabilities. Modern data acquisition hardware often has more than one mode of operation and hundreds of settings. If different functionalities of the same device are used for different purposes, it is recommended to create two independent instrument classes for the same device rather than a single large one. Aside from the benefit of reducing the complexity, such approach reduces communication delays, as the instrument classes are implemented in a way that they frequently read out all the device settings that they know about in order to ensure robust synchronization.
 
-We describe below basic procedures that help to create new instrument classes.
+Below the basic procedures for the creation of new instrument classes are described. There is a few generic superclasses from which new instrument classes can inherent functionality:
 
-The concept of instrument class is more to access the most intensely used subset of the functionality of physical device rather than to create a comprehensive user interface for it. Modern data acquisition hardware often has more than one mode of operation and hundreds of settings. If very different functionalities of the same device are used for different purposes, it is recommended to create two independent instrument classes for the same device rather than a single large one. Aside from the benefit of reducing the complexity, such approach reduces communication delays, as instrument classes typically read out all of the device settings that they know about in order to ensure robust operation.
+* `MyInstrument` – handling parameters (referred to as *commands*) which must be synchronized between the instrument class and the physical device.
+* `MyScpiInstrument` – extended functionality for *commands* of the instruments that support SCPI communication standard.
+* `MyCommCont` – functionality for VISA, serial or TCPIP communication relying on textual commands.
+* `MyDataSource` – transferring data traces to `MyDaq`.
+* `MyGuiCont` – may be used if the class has an associated GUI, its purpose is organizing the storage of GUI object.
 
-## Subclasses of `MyScpiInstrument`
-It is the easiest to add new instrument class to the package if the hardware supports SCPI communication language and the VISA protocol. Examples of such classes are `MyTekDpo` and `MyTekRsa`.
+A new instrument class can, but does not need to be, a subclass of an arbitrary combination of those.
 
-Making a new class in this case consists of only two steps
-1. Make a list `addCommand` statements that contain SCPI commands referring to relevant settings. These commands are placed by convention in `createCommandList` method that is executed during the class construction.
-2. If the instrument is supposed to acquire traces, create some kind of "readTrace" method that reads data from the device, assigns it to `Trace` property and triggers `NewData` event to send the data to `MyDaq`.
+
+## SCPI instruments with VISA communication
+In this case creating a new class is the simplest. A representative examples of such classes is `MyTekRsa`, by examining which most design patterns can be understood.
+
+Creating a new class in this case consists of only three steps
+1. Make a list `addCommand` statements with SCPI commands that refer to the relevant settings. These commands are conventionally placed in `createCommandList` method that is executed during the class construction.
+2. If the instrument is supposed to acquire traces, create some kind of "readTrace" method that reads data from the device, assigns it to `Trace` property and triggers `NewData` event in order to send the data to `MyDaq`.
+3. Adding parser to the constructor of the class. By convention, instrument classes should be able to accept name-value pairs that set their properties during the construction. This may be implemented using `MyClassParser`.
+3. Adding `connect` and `createCommandList` statements to the constructor.
 
 Example below shows the implementation of a simple class containing two commands, `trig_lev` and `trig_slope`
 ```matlab
-methods (Access=protected)
+classdef MyNewInstrClass < MyScpiInstrument & MyDataSource & MyCommCont
+
+methods (Access = protected)
     function createCommandList(this)
+
         % trigger level
         addCommand(this, 'trig_lev', ':TRIGger:A:LEVel', 'default',1,...
             'fmt_spec','%e');
-        % trigger slope
+
+        % trigger slope. Although SCPI protocol is case-insensitive,
+        % Defining acceptable values in val_list using mixed case
+        % enables addCommand to recognize the short form,
+        % like "ris" for "rise"  
         addCommand(this, 'trig_slope', ':TRIGger:A:EDGE:SLOpe',...
             'default', 'RISe', 'val_list',{'RISe','FALL'}, 'fmt_spec','%s');
-        % Other commands can go next
     end
 end
 
-methods (Access=public)
+methods (Access = public)
+
     % Class constructor
-    function this=MyNewInstrClass(interface, address, varargin)
-        % Call the constructor of superclass explicitly
-        this@MyScpiInstrument(interface, address, varargin{:});
+    function this = MyNewInstrClass(varargin)
+
+        % Parse varargin and assign the results to the class variables
+        P = MyClassParser(this);
+        processInputs(P, this, varargin{:});
+
         % Customize Trace and the other properties, e.g. device
         % communication parameters
-        this.Trace.name_x='Time';
-        this.Trace.name_y='Voltage';
+        this.Trace.name_x = 'Time';
+        this.Trace.name_y = 'Voltage';
+
+        % Create communication object using a method from MyDataSource
+        connect(this);              
+
+        % Set up the list of communication commands
+        createCommandList(this);
     end
 
     function readTrace(this)
@@ -48,15 +73,28 @@ methods (Access=public)
 end
 ```   
 
-## Subclasses of `MyInstrument`
-If an instrument does not communicate using SCPI commands but still uses VISA, serial or TCPIP protocol it is typically still useful to make it a subclass of [`MyInstrument`](MyInstrument), which is more generic than `MyScpiInstrument`. This class implements creation/deletion of the communication object and opening/closing communication.
+## Non-SCPI instruments
+Can still benefit from the functionality of other superclasses. An example of such is `MyPreifferTpg`. The main difference from the previous case is that the read and write functions must be supplied explicitly when adding commands.
+```matlab
+classdef MyPfeifferTpg < MyInstrument & MyCommCont & MyGuiCont
 
-## Subclasses of `MyDataSource`
-Should be used when physical device uses a non-standard communication protocol but acquires traces.
+<<...>>
 
-## Isolated instruments
-Some instruments may be not derived from any of the classes in this package. Creating such instrument class is meaningful when
-1. The instrument is intended not to acquire measurement traces and send them to `MyDaq` but rather to provide information about measurement conditions.
-2. The physical device uses a communication protocol that is not covered by `MyInstrument`
+function createCommandList(this)
+            addCommand(this, 'pressure', ...
+                'readFcn', @this.readPressure, ...
+                'default', [0, 0]);
 
-For example, `MyHfWs` is a class that reads wavelength which is added to the metadata of all traces acquired by other instruments if this instrument is running.
+            <<...>>
+end
+```
+
+## Non-VISA instruments
+Such instruments in addition to the should define their own communication method, `idn`, `readCommand` to be compatible with `MyInstrument`, and `readCommands` to be compatible with `MyScpiInstrument`.
+
+## Instrument classes from scratch
+Some instruments may be not derived from any of the superclasses in this package. Creating such instrument class is justified when
+1. The goal of the instrument is not to acquire traces and send them to `MyDaq` but rather to provide information about the measurement conditions to other objects.
+2. The physical device communicates with the computer in a way that is not compatible with `MyCommCont`, e.g. the communication is not text-based or there is no associated communication object.
+
+Example of an isolated instrument class is `MyHfWs`. Its main purpose is to read out the laser wavelength and provide this information for the metadata of traces acquired by other instruments.
