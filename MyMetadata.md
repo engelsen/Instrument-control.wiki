@@ -1,3 +1,5 @@
+## ! This page is outdated 
+
 Data classes in this project (`MyTrace` and `MyLog`) have the ability to be saved in a readable text format, which is useful for transparency and compatibility with analysis software. The data classes not only store numeric values, but also metadata which contains additional information. The additional information can include the state of instruments during the acquisition, as in the case of `MyTrace`, or time labels, as in the case of `MyLog`. This additional information is stored and handled in the form of `MyMetadata` objects.
 
 The main function of `MyMetadata` is saving and loading complex data structures in a readable format. Metadata is organized as a set of "fields", each of which includes a set of "parameters". Parameters are saved with their values and comments that briefly explain their meaning. The values of parameters can be not only simple variables, but also structures, arrays or any combinations of the above.

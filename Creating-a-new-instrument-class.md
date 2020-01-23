@@ -90,11 +90,38 @@ end
 ```
 
 ## Non-VISA instruments
-Such instruments in addition to the should define their own communication method, `idn`, `readCommand` to be compatible with `MyInstrument`, and `readCommands` to be compatible with `MyScpiInstrument`.
+Such instruments need to define their own communication methods mimicking those of `MyCommCont` in order to be compatible with some of the superclasses. The essential to duplicate methods are `idn`, `openComm`, `query(write)String` to be compatible with `MyInstrument`, and `query(write)Strings` to be compatible with `MyScpiInstrument`. An example of such class is `MyNewpTlb6700`.
+
+```MATLAB
+classdef MyNewpTlb6700 < MyScpiInstrument & MyGuiCont
+
+<<...>>
+function result = queryString(this, str)
+      ...
+end
+
+function result = queryStrings(this, str)
+      ...
+end
+
+function result = writeString(this, str)
+      ...
+end
+
+function result = writeStrings(this, str)
+      ...
+end
+```
 
 ## Instrument classes from scratch
 Some instruments may be not derived from any of the superclasses in this package. Creating such instrument class is justified when
 1. The goal of the instrument is not to acquire traces and send them to `MyDaq` but rather to provide information about the measurement conditions to other objects.
 2. The physical device communicates with the computer in a way that is not compatible with `MyCommCont`, e.g. the communication is not text-based or there is no associated communication object.
 
-Example of an isolated instrument class is `MyHfWs`. Its main purpose is to read out the laser wavelength and provide this information for the metadata of traces acquired by other instruments.
+Example of an isolated instrument class is `MyHfWs`, which is directly derived from the MATLAB built-in `handle` class 
+```matlab
+classdef MyHfWs < handle
+```
+Its main purpose is to read out the laser wavelength and provide this information for the metadata of traces acquired by other instruments.
+
+## Instruments with loggers
