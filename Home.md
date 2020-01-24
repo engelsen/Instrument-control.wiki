@@ -34,11 +34,11 @@ The list below provides correspondence between instrument classes and physical d
 * `MyThorlabsPm` - powermeter Thorlabs PM100D
 * `MyLakeshore336` - temperature controller Lakeshore Model 336
 * `MyZiLockIn` - lock-in amplifiers from Zurich Instruments, UHFLI and MFLI
+* `MyColdEdgeCryo` - Stinger cryostat from ColdEdge, controlled by an automated valves manifold with custom [driver](https://github.com/SAFedorov/CE-cryo-manifold-driver).
 
 ## Tutorials
 * [Creating a new instrument class](Creating-a-new-instrument-class)
 * [Creating an app-based GUI](Creating-an-app-based-GUI)
-* [Creating a new fit](Creating-a-new-fit)
 
 ## Project structure
 
@@ -46,17 +46,17 @@ The code mostly follows [naming conventions](Naming-conventions)
 
 ## List of content
 
-### Classes
+### Main classes
 
 GUI utilities
-1. [`MyDaqMenu`](MyDaqMenu) - root GUI that provides interface to start instrument control panels, `Daq` and any other routines specified by "run" files in the local base directory.
+1. [`MyDaqMenu`](MyDaqMenu) - root GUI that provides interface to start instrument control panels, `MyDaq` and any other routines specified by "run" files in the local base directory.
 2. [`MyInstrumentManager`](MyInstrumentManager) - app-based interface to local settings that store the information about connected instruments and their parameters.
 
 Data structures
-1. [`MyTrace`](MyTrace) – data structure that represents a list of y(x) values with additional information about units, acquisition conditions etc.
-2. [`MyAvgTrace`](MyAvgTrace) – derivative of `MyTrace` with averaging capabilities
-3. [`MyLog`](`MyLog`) – data structure which represents a record of vector values [y<sub>1</sub>(t) y<sub>2</sub>(t) y<sub>3</sub>(t) ...].
-4. [`MyMetadata`](MyMetadata) – object which is capable of storing and saving a wide range of MATLAB data in a readable format, including numerical and character arrays, cell arrays and structures with arbitrary nesting. Used as a part of `MyTrace` and `MyLog`, also instruments return measurement headers in the form of this object.
+1. `MyTrace` – data structure that represents a list of y(x) values with additional information about units, acquisition conditions etc.
+2. `MyAvgTrace` – derivative of `MyTrace` with averaging capabilities
+3. `MyLog` – data structure which represents a record of vector values [y<sub>1</sub>(t) y<sub>2</sub>(t) y<sub>3</sub>(t) ...].
+4. `MyMetadata` – object which is capable of storing and saving a wide range of MATLAB data in a readable format, including numerical and character arrays, cell arrays and structures with arbitrary nesting. Used as a part of `MyTrace` and `MyLog`, also instruments return measurement headers in the form of this object.
 
 
 Instrument superclasses
