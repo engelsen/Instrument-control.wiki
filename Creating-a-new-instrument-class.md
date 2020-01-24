@@ -118,10 +118,32 @@ Some instruments may be not derived from any of the superclasses in this package
 1. The goal of the instrument is not to acquire traces and send them to `MyDaq` but rather to provide information about the measurement conditions to other objects.
 2. The physical device communicates with the computer in a way that is not compatible with `MyCommCont`, e.g. the communication is not text-based or there is no associated communication object.
 
-Example of an isolated instrument class is `MyHfWs`, which is directly derived from the MATLAB built-in `handle` class 
+Example of an isolated instrument class is `MyHfWs`, which is directly derived from the MATLAB built-in `handle` class
 ```matlab
 classdef MyHfWs < handle
 ```
 Its main purpose is to read out the laser wavelength and provide this information for the metadata of traces acquired by other instruments.
 
 ## Instruments with loggers
+An instrument class can declare a public `createLogger` method (which is not enforced by any superclass), returning a `MyLogger` object. In this way a logger associated with the instrument will automatically appear in `MyDaqMenu`.
+
+Example declaration from `MyPfeifferTpg`
+```matlab
+function Lg = createLogger(this, varargin)
+
+    % This is the function executed periodically by the logger
+    function p = MeasPressure()          
+
+        % Sync the class properties which also will tirgger an
+        % update of all the guis to which the instrument is linked
+        sync(this);
+        p = this.pressure;
+    end
+
+    Lg = MyLogger(varargin{:}, 'MeasFcn', @MeasPressure);
+
+    % Assign names to the log table columns        
+    pu = this.pressure_unit;
+    Lg.Record.data_headers = {['P ch1 (' pu ')'], ['P ch2 (' pu ')']};
+end
+```

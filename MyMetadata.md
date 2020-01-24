@@ -1,10 +1,24 @@
-## ! This page is outdated 
+Data classes in this project (`MyTrace` and `MyLog`) have the ability to be saved in a readable text format, which is useful for transparency and compatibility with analysis software. The data classes store numeric values plus metadata. The metadata can contain the information about which instrument was used to acquire the data, when it was acquired and what were the measurement conditions (states of other instruments), as in the case of `MyTrace`, or time labels, as in the case of `MyLog`. This additional information is stored and passed between objects in the form of `MyMetadata` objects.
 
-Data classes in this project (`MyTrace` and `MyLog`) have the ability to be saved in a readable text format, which is useful for transparency and compatibility with analysis software. The data classes not only store numeric values, but also metadata which contains additional information. The additional information can include the state of instruments during the acquisition, as in the case of `MyTrace`, or time labels, as in the case of `MyLog`. This additional information is stored and handled in the form of `MyMetadata` objects.
+## Textual representation
+The main function of `MyMetadata` is saving and loading complex data structures in a readable format. Every `MyMetadata` object has title and contains a set of parameters, which in turn can be simple variables, structures, arrays or any combinations of the above. Multiple metadata objects containing different groups of properties can be concatenated in an array.
 
-The main function of `MyMetadata` is saving and loading complex data structures in a readable format. Metadata is organized as a set of "fields", each of which includes a set of "parameters". Parameters are saved with their values and comments that briefly explain their meaning. The values of parameters can be not only simple variables, but also structures, arrays or any combinations of the above.
+An array of metadata objects, say called `MdtArr`, can be converted to character string using `mdt2str` method as
+```matlab
+mdt2str(MdtArr)
+```
+The same string representation of metadata can be directly saved to a file as
+```matlab
+save(MdtArr, filename)
+```
 
-Example of metadata for `MyTrace`:
+Loading metadata from file is done using static method `load` as
+```matlab
+MdtArr = MyMetadata.load(filename)
+```
+When loading a new metadata array is created.
+
+Example metadata of a `MyTrace` object:
 ```
 ==Info== 	
 Name1 	Time    	
@@ -27,22 +41,26 @@ offset1      	0          	% (V)
 scale1       	0.05       	% Channel y scale (V/div)
 ....
 ```
-Here there are 4 fields: "Info", "AcquiringInstrument" and "DPO3034".
+Here there 3 metadata objects, titled "Info", "AcquiringInstrument" and "DPO3034", respectively.
 
-## Methods
+## Specifying metadata parameters
+The typical process flow for using metadata inside an object is the following
+1. Create a new metadata object
+1. Define parameters using `addParam` statements
+1. Every time the metadata is requested from outside of the class, update the values of metadata parameters and return a copy of the metadata object.
 
-### this=MyMetadata(varargin)  
-Constructor with formatting options specified as optional name-value pairs
+Parameters can be added to metadata using the following commands
+```matlab
+addParam(this, param_name, value, varargin)
+```
+and
+```matlab
+addObjProp(this, Obj, tag, varargin)`
+```
+which is equivalent to `addParam(this, tag, Obj.(tag), varargin)`.
+A comment to the metadata parameter line can be supplied in varargin.
 
-### save(this, filename)
-
-### MyMetadata.load(filename)
-
-### addField(this, field_name)
-Create a new field.
-
-### addParam(this, field_name, param_name, value, varargin)
-Add parameter to a field.
-
-### addObjProp(this, Obj, tag, varargin)
-Equivalent to `addParam(this, field_name, tag, Obj.(tag), varargin)` for metadata with single field. This is a useful abbreviation, e.g., when manually creating metadata from instrument properties.
+Example: add parameter named "wavelength"
+```matlab
+addParam(Mdt, 'wavelength', 0, 'comment', '(nm), in vacuum');
+```
