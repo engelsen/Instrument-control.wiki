@@ -16,7 +16,11 @@ In addition, there are a number of time-saving features, including
 1. "Editable" status of GUI elements is handled automatically based on the write access of linked object properties.
 
 ## GUI links
-The main functional part of `MyGuiSync` is `addLink` method. This method is used to declare, usually during the startup function of the app GUI, that an object property and the value of a GUI element need to be synchronized. In its simplest form the method accepts two arguments, the handle of the GUI element and the path to the desired property. In the example below,
+The main functional part of `MyGuiSync` is `addLink` method with syntax
+```matlab
+addLink(this, Elem, prop_ref, varargin)
+```
+This method is used to declare, usually during the startup function of the app GUI, that an object property and the value of a GUI element need to be synchronized. In its simplest form the method accepts two arguments, the handle of the GUI element and the path to the desired property. In the example below,
 
 ```matlab
 addLink(app.GuiSync, app.SpanHzEditField, 'Instr.span');
@@ -27,7 +31,41 @@ The single line of code above does the following
 1. A callback for PostSet event triggered by "span" property is created which updates the GUI element whenever the value of span changes.
 1. A "ValueChangedFcn" is created for the GUI element, which updates the class property whenever a new value is inputed by the user.
 
-The behavior of `addLink` can be customized by specifying options as name-value arguments. Some of the options are described in the example below.
+The behavior of `addLink` can be customized by specifying options as name-value arguments. Some of the options are described below.
+
+## addLink
+
+Links can be established not only for simple object properties, but for sub-properties, elements of arrays, structure fields or any combination of them. For example the following assignments are valid
+```MATLAB
+% Link control to the Period property of a timer object inside the app
+addLink(app.GuiSync, app.UpdateintervalsEditField, '.UpdTimer.Period');
+
+% Link control to the lower Y limit of the axes inside the app
+addLink(app.GuiSync, app.yminEditField, '.Axes.YLim(1)');
+```
+
+`addLink` does not _always_ assign a callback for control value change. Rather it tries to decide if such callback is indeed appropriate. A callback is not assigned if
+
+1. `Elem` already has `ValueChangedFcn` defined in AppDesigner.
+2. `Elem` is disabled or non-editable.
+3. `prop_ref` refers to a read-only, Constant or Abstract property of an object within app.
+4. Name-value pair `'create_elem_callback', false` is explicitly supplied to the function.
+
+`addLink` can handle assignment of a logical variable to `uilamp` in order to create an indicator, like in the example below
+```MATLAB
+% Switch between two lamp colors based on the value of logical
+% variable 'recording'. No callback is created in this case
+addLink(app.GuiSync, app.RecordingLamp, '.Instr.recording');
+```
+
+The behavior of `addLink` can be customized by specifying options as name-value arguments. Some of the options are listed below.
+
+1. `inputProcessingFcn` and `outputProcessingFcn` – functions that are applied before the assignment to object property and before the display, respectively. I.e. `app.(prop_ref) = inputProcessingFcn(Elem.Value)` and `Elem.Value = outputProcessingFcn(app.(prop_ref))`.
+1. `input_prescaler` – a special case of processing function, with it the correspondence becomes `app.(prop_ref) = Elem.Value/input_prescaler` and vice versa `Elem.Value = app.(prop_ref)*input_prescaler`.
+1. `elem_prop` – allows linking of other property than `Value` of the control, for example `Color`.
+1. `map` – defines a simple mapping. For example, specifying
+`addLink(app.GuiSync, app.LogscaleyMenu, 'Axes.YScale', 'map', {{'log', 'linear'}, {'on', 'off'}})`
+allows to control the appearance of y axis of a plot by `Checked` property of a `uimenu`.
 
 ## Example GUI
 For example we consider a simple GUI for the Pfeiffer gauge controller represented by the class `MyPfeifferTpg` (the GUI is `GuiPfeifferTpg`).
