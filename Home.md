@@ -38,9 +38,9 @@ The list below provides correspondence between instrument classes and physical d
 * `MyColdEdgeCryo` - Stinger cryostat from ColdEdge, controlled by an automated valve manifold with [custom driver](https://github.com/SAFedorov/CE-cryo-manifold-driver).
 
 ## Tutorials
-* [Local base directory and local settings](Local-settings.md)
-* [Creating a new instrument class](Creating-a-new-instrument-class.md)
-* [Creating an app-based GUI](Creating-an-app-based-GUI.md)
+* [Local base directory and local settings](Local-settings)
+* [Creating a new instrument class](Creating-a-new-instrument-class)
+* [Creating an app-based GUI](Creating-an-app-based-GUI)
 
 ## Project structure
 The main classes of the project are located in the root directory, each class in a separate folder starting from "@" (MATLAB standard). Particular instrument and analysis routine classes are grouped in dedicated folders. By convention, we also store instrument GUIs separately, in the "GUIs" folder, as they are sometimes used by more than one instrument class. All functions are stored under "Utility functions". "Test tools" contains dummy instrument objects and functions which are useful for debugging in the absence of physical instruments. "Required packages" contains external code directly used in the project and license agreements for the code that was reused with modifications. Everything that is not code (e.g. graphics) is stored in "Resources".
