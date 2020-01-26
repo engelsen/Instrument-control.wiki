@@ -1,3 +1,5 @@
+# Metadata
+
 Data classes in this project (`MyTrace` and `MyLog`) have the ability to be saved in a readable text format, which is useful for transparency and compatibility with analysis software. The data classes store numeric values plus metadata. The metadata can contain the information about which instrument was used to acquire the data, when it was acquired and what were the measurement conditions (states of other instruments), as in the case of `MyTrace`, or time labels, as in the case of `MyLog`. This additional information is stored and passed between objects in the form of `MyMetadata` objects.
 
 ## Textual representation
@@ -49,7 +51,7 @@ The typical process flow for using metadata inside an object is the following
 1. Define parameters using `addParam` statements
 1. Every time the metadata is requested from outside of the class, update the values of metadata parameters and return a copy of the metadata object.
 
-Parameters can be added to metadata using the following commands
+Parameters can be added to metadata using the commands
 ```matlab
 addParam(this, param_name, value, varargin)
 ```
@@ -57,8 +59,7 @@ and
 ```matlab
 addObjProp(this, Obj, tag, varargin)`
 ```
-which is equivalent to `addParam(this, tag, Obj.(tag), varargin)`.
-A comment to the metadata parameter line can be supplied in varargin.
+the latter being equivalent to `addParam(this, tag, Obj.(tag), varargin)`. A comment to the metadata parameter line can be supplied in varargin.
 
 Example: add parameter named "wavelength"
 ```matlab

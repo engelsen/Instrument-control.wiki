@@ -6,11 +6,11 @@ Fields "interface" and "address" are supplied to the instrument object construct
 
 "Show in Daq" checkbox defines if the instruments appear in the drop-down menu of the GUI of `MyDaq`.
 
-In "Menu title" it is possible to specify the displayed name of the instrument, which is not restricted to be a valid MALTAB variable name different to the the actual name of the instrument. If this field is empty, the actual instrument name is displayed. 
+In "Menu title" it is possible to specify the displayed name of the instrument, which is not restricted to be a valid MALTAB variable name different to the the actual name of the instrument. If this field is empty, the actual instrument name is displayed.
 
 "Startup options" invokes a dialog to specify arguments that are supplied to the instrument constructor on startup as name-value pairs. The number of these arguments is arbitrary and their values are stored in local settings.
 
-New instruments can be found using "Find instruments" tab. 
-**Important**: devices only appear in this tab if they are connected in NI MAX, but the device address can always be specified manually in the "Properties" tab. 
+New instruments can be found using "Find instruments" tab.
+**Important**: devices only appear in this tab if they are connected in NI MAX, but the device address can always be specified manually in the "Properties" tab.
 
-Changes made to the `InstrumentList` using `InstrumentManager` need to be manually saved by pressing "Save changes".  
+Changes made to the `InstrumentList` using `InstrumentManager` need to be manually saved by pressing "Save changes" (or Crtl+s).  
