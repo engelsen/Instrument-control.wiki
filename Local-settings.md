@@ -1,7 +1,7 @@
 ## Local base directory and local settings
 The data acquisition system set up on a local computer stores its settings in the *local base directory* in a MATLAB file named `LocalInstrumentControlSettings.mat`. In fact, the local base directory is *defined* as the directory that contains this file (or which contains such file and first occurs on the MATLAB path).
 
-Typically, there is no need to manipulate local settings from the command line, as they can be edited from GUIs. In particular, the information about connected instruments (their names, addresses, ways of communication etc) is stored as `InstrumentList` and can be edited using [`MyInstrumentManager`](MyInstrumentManager.md). The rest of the settings, including `AnalysisRoutineList` used by `MyDaq`, can be edited from the "settings" tab of `MyDaqMenu`.
+Typically, there is no need to manipulate local settings from the command line, as they can be edited from GUIs. In particular, the information about connected instruments (their names, addresses, ways of communication etc) is stored as `InstrumentList` and can be edited using [`MyInstrumentManager`](MyInstrumentManager). The rest of the settings, including `AnalysisRoutineList` used by `MyDaq`, can be edited from the "settings" tab of `MyDaqMenu`.
 
 Still for completeness we overview utility functions that can be used perform arbitrary manipulations with the settings. The name of the local base directory can be obtained by calling
 ```matlab

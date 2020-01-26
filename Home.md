@@ -9,8 +9,8 @@ The main entities of the project are
 3. `MyDaq` that collects, displays and saves data traces together with the information about conditions (instrument parameters) at which they are acquired.
 
 Furthermore, there is a number of tools that extend the basic functionality, including
-1. [`MyFit`](MyFit.md) implements interactive fitting procedures, which are employed in `MyDaq` or can be used independently.
-2. [`MyLogger`](Logger.md) can record, save and display measurements taken periodically, e.g. pressure or temperature readings.
+1. [`MyFit`](MyFit) implements interactive fitting procedures, which are employed in `MyDaq` or can be used independently.
+2. [`MyLogger`](Logger) can record, save and display measurements taken periodically, e.g. pressure or temperature readings.
 
 
 ## Getting started
@@ -45,15 +45,15 @@ The list below provides correspondence between instrument classes and physical d
 ## Project structure
 The main classes of the project are located in the root directory, each class in a separate folder starting from "@" (MATLAB standard). Particular instrument and analysis routine classes are grouped in dedicated folders. By convention, we also store instrument GUIs separately, in the "GUIs" folder, as they are sometimes used by more than one instrument class. All functions are stored under "Utility functions". "Test tools" contains dummy instrument objects and functions which are useful for debugging in the absence of physical instruments. "Required packages" contains external code directly used in the project and license agreements for the code that was reused with modifications. Everything that is not code (e.g. graphics) is stored in "Resources".
 
-The code mostly follows [naming conventions](Naming-conventions.md)
+The code mostly follows [naming conventions](Naming-conventions)
 
 ## List of content
 
 ### Main classes
 
 GUI utilities
-1. [`MyDaqMenu`](MyDaqMenu.md) - root GUI that provides interface to start instrument control panels, `MyDaq` and any other routines specified by "run" files in the local base directory.
-2. [`MyInstrumentManager`](MyInstrumentManager.md) - app-based interface to local settings that store the information about connected instruments and their parameters.
+1. [`MyDaqMenu`](MyDaqMenu) - root GUI that provides interface to start instrument control panels, `MyDaq` and any other routines specified by "run" files in the local base directory.
+2. [`MyInstrumentManager`](MyInstrumentManager) - app-based interface to local settings that store the information about connected instruments and their parameters.
 
 Data structures
 1. `MyTrace` – data structure that represents a list of y(x) values with additional information about units, acquisition conditions etc.
@@ -79,7 +79,7 @@ Fits
 1. `MyFitParamScaling` – `MyFit` with added rescaling of data in order to improve the convergence and make the fits insensitive to the absolute magnitude of data. Abstract class, requires the definition of scaling/unscaling functions in the subclasses.
 
 Other classes
-1. `MyGuiSync` – contains a mechanism for the synchronization of values of class properties and GUI elements (numeric edit fields, list boxes etc). Apps that provide user interface to existing classes and are well decoupled from their implementation can be created in this way. See [creating an app based GUI](Creating-an-app-based-GUI.md).
+1. `MyGuiSync` – contains a mechanism for the synchronization of values of class properties and GUI elements (numeric edit fields, list boxes etc). Apps that provide user interface to existing classes and are well decoupled from their implementation can be created in this way. See [creating an app based GUI](Creating-an-app-based-GUI).
 1. `MySingleton` – superclass of [singleton](https://ch.mathworks.com/matlabcentral/fileexchange/24911-design-pattern-singleton-creational) classes that are allowed to have only one instance at a time. `MyCollector` is a singleton class.
 1. `MyClassParser` – extends the capabilities of MATLAB `inputParser` to handle the assignment of class properties, these objects are used in constructors of other classes.
 1. `MyNewDataEvent` – derivative of MATLAB `event.EventData` that is is sent to `MyDaq` with `NewData` event by instrument objects. Among other, contains the trace to be transferred.
