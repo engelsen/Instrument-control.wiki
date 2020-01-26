@@ -124,6 +124,36 @@ classdef MyHfWs < handle
 ```
 Its main purpose is to read out the laser wavelength and provide this information for the metadata of traces acquired by other instruments.
 
+## Instruments with GUIs
+Instruments with GUIs are subclasses of `MyGuiCont`. The purpose of this superclass is to standardize the way instrument objects create and store GUIs. By convention, this is all that instrument objects are allowed do with GUIs, in particular they should not directly manipulate any GUI elements, as the synchronization is handled by `MyGuiSync` objects within apps.
+
+`MyGuiCont` provides public method `createGui` that starts an app with name stored under `gui_name` property. By default the GUI name is derived by replacing "My" by "Gui" in the class name, for example for a class named "MyAllmeter2000" is "GuiAllmeter2000".
+
+Example definition of class `MyNewpTlb6700` that uses the same GUI as `MyNewpTlb6300`
+```matlab
+classdef MyNewpTlb6700 < MyScpiInstrument & MyGuiCont
+
+<<...>>
+
+methods (Access = public)
+    function this = MyNewpTlb6700(varargin)
+
+        <<...>>
+
+        % Specify GUI name explicitly as the default value would be
+        % GuiNewpTlb6700
+        this.gui_name = 'GuiNewpTlb';
+    end
+end
+
+<<...>>
+```
+
+A valid GUI app must accept the instrument object as first argument, inside `createGui` the following happens (with `this` being the instrument object): 
+```matlab
+this.Gui = feval(this.gui_name, this);
+```
+
 ## Instruments with loggers
 An instrument class can declare a public `createLogger` method (which is not enforced by any superclass), returning a `MyLogger` object. In this way a logger associated with the instrument will automatically appear in `MyDaqMenu`.
 

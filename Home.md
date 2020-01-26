@@ -16,7 +16,7 @@ Furthermore, there is a number of tools that extend the basic functionality, inc
 ## Getting started
 1. Run `Setup.mlapp` which will create a local base directory for the software that contains a file with local settings and script-like "run files" for custom programs.
 1. Run `MyDaqMenu` and list local instruments (their addresses, ways of communication etc.) using `MyInstrumentManager`.
-1. Run `MyDaq`, select acquisition instrument and read a trace using the instrument GUI. Once the trace is acquired by the instrument, it should be displayed in `MyDaq`.
+1. Run `MyDaq`, select acquisition instrument and read a trace using the instrument GUI. Once the trace is acquired by the instrument, it should show up in `MyDaq`.
 
 
 ## Supported instruments
@@ -38,6 +38,7 @@ The list below provides correspondence between instrument classes and physical d
 * `MyColdEdgeCryo` - Stinger cryostat from ColdEdge, controlled by an automated valve manifold with [custom driver](https://github.com/SAFedorov/CE-cryo-manifold-driver).
 
 ## Tutorials
+* [Working with instrument objects](Working-with-instrument-objects)
 * [Local base directory and local settings](Local-settings)
 * [Creating a new instrument class](Creating-a-new-instrument-class)
 * [Creating an app-based GUI](Creating-an-app-based-GUI)
