@@ -1,15 +1,15 @@
 `MyDaqMenu` is a root GUI that provides interface to start new and manage existing instrument control objects, start `MyDaq` and change local settings.
 
-## Programs tab
+## Program tab
 ![](https://github.com/engelsen/Instrument-control/wiki/figures/DaqMenu-main-tab.png)
 
-This is the main tab of `MyDaqMenu`. It shows the list of measurement routines and instruments. This list is local for each computer, it is composed from two sources
+This is the main tab of `MyDaqMenu`. On the left, it shows the list of measurement routines and instruments, which is local for each computer. This list is composed from two sources
 1. "run" files located in the measurement base directory
-1. Entries in the `InstrumentList` for which control class is indicated
+1. The entries of `InstrumentList` in which control classes are indicated
 
-A program from the list can be started by pushing the "Run" button. In the case of instruments it creates an instance of the instrument class and starts it together with control panel. "Run in background", on the opposite, does not start the control panel, but only adds the instrument instance to `MyCollector` so it can contribute to the measurement metadata.
+A program from the list can be started by pushing the "Run" button. In the case of instruments it creates an instance of the instrument class with its GUI. "Run in background", does not start the GUI, but only creates an instrument object. The list of active instrument objects is shown in the right tab.
 
-`MyDaq` can be also started from this tab in the same way as other programs.
+"Start new DAQ" creates a new [`MyDaq`](MyDaq) object which is ready to receive and/or analyze data traces.
 
 "Instrument manager" button opens [`InstrumentManager`](InstrumentManager) that can be used to add/remove instruments to the local configuration.
 
@@ -65,12 +65,7 @@ function runEcdl850Scan()
 end
 ```
 
-## Analysis routine tab
-![](https://github.com/engelsen/Instrument-control/wiki/figures/DaqMenu-analysis-routines-tab.png)
+## Settings tab
+![](https://github.com/engelsen/Instrument-control/wiki/figures/DaqMenu-settings-tab.png)
 
-Entries in this table are used to initialize the analysis routine menu of `MyDaq`.
-
-## Collector tab
-![](https://github.com/engelsen/Instrument-control/wiki/figures/DaqMenu-collector-tab.png)
-
-This tab can be used to view/remove the instrument objects in Collector (the instrument objects are added by running the programs from the main tab)
+This tab controls local settings. Entries in the "analysis routines" table are used to initialize the analysis routine menu of `MyDaq`.
