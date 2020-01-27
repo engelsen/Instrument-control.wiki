@@ -14,6 +14,7 @@ Furthermore, there is a number of tools that extend the basic functionality, inc
 
 
 ## Getting started
+1. Add the base project folder with all subfolders on MATLAB path.
 1. Run `Setup.mlapp` which will create a local base directory for the software that contains a file with local settings and script-like "run files" for custom programs.
 1. Run `MyDaqMenu` and list local instruments (their addresses, ways of communication etc.) using `MyInstrumentManager`.
 1. Run `MyDaq`, select acquisition instrument and read a trace using the instrument GUI. Once the trace is acquired by the instrument, it should show up in `MyDaq`.
