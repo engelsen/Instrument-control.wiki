@@ -1,6 +1,6 @@
 `MyDaqMenu` is a root GUI that provides interface to start new and manage existing instrument control objects, start `MyDaq` and change local settings.
 
-## Program tab
+## Session tab
 ![](https://github.com/engelsen/Instrument-control/wiki/figures/DaqMenu-main-tab.png)
 
 This is the main tab of `MyDaqMenu`. On the left, it shows the list of measurement routines and instruments, which is local for each computer. This list is composed from two sources
