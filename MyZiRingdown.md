@@ -3,7 +3,7 @@
 The standard mode of operation is the following. The measurement signal (say, proportional to the mechanical displacement) is supplied to an input of the lock-in amplifier. A drive signal is supplied to one of the outputs of the lock-in, which in turn is connected to an excitation device (e.g. a piezo, in the case of mechanical resonators). The frequency of the drive is swept across the mechanical resonance of interest, e.g. using the Sweeper tool in Zurich Instruments LabOne user interface. Once the mechanical resonance is excited and the input signal exceeds the threshold, the program begins the continuous acquisition of the measured signal demodulated inside the lock-in at the frequency at which the triggering event occurred.
 
 The routine's GUI (`GuiZiRIngdown`) looks as follows:
-![](https://github.com/engelsen/Instrument-control/wiki/figures/MyZiRIngdown.png)
+![](https://github.com/engelsen/Instrument-control/wiki/figures/MyZiRingdown.png)
 The main element is the plot of the digitizer record, which is acquired over "Record time" once the peak value in the input channel exceeds threshold and is continuously updated during the acquisition.  
 
 Other controls additional functionality:
